@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useMemo } from "react";
 import symbolCost from "./SymbolData.js";
 import styled from "styled-components";
-import { ContainerCss } from "../../common/searchCharacter/ContainerBox.jsx";
+import MapleContainer, { MapleContainerBody } from "../../common/mapleContainer/MapleContainer";
 import { ReactComponent as ArrowIcon } from "../../../assets/icons/etc/arrow_icon.svg";
 import meso_icon from "../../../assets/icons/etc/meso_icon.png";
 import arcane_icon from "../../../assets/icons/etc/arcane_icon2.png";
@@ -326,8 +326,8 @@ export const SymbolCalculator = ({ symbolData }) => {
   if (!symbols.length) return null;
 
   return (
-    <Container>
-      <HeaderName>SYMBOL CALCULATOR</HeaderName>
+    <Container title="SYMBOL CALCULATOR">
+      <CalculatorBody>
 
       <MesoForceCalWrap>
         <AnalyzeGroupWrap>
@@ -533,17 +533,15 @@ export const SymbolCalculator = ({ symbolData }) => {
           </ResultWrap>
         </AuthenticGroupWrap>
       )}
+      </CalculatorBody>
     </Container>
   );
 };
 
-const Container = styled.div`
-  ${ContainerCss};
+const Container = styled(MapleContainer)`
   display: flex;
   flex-direction: column;
-  gap: 7px;
   width: 100%;
-  padding: 10px;
   color: ${colors.main.white0};
   max-width: 634px;
 
@@ -552,11 +550,10 @@ const Container = styled.div`
   }
 `;
 
-const HeaderName = styled.div`
-  font-size: 15px;
-  font-weight: 700;
-  color: ${colors.subColor.darkYellow0};
-  text-shadow: 1px 1px ${colors.main.dark0Alpha25};
+const CalculatorBody = styled(MapleContainerBody)`
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 `;
 
 const ArcaneGroupWrap = styled.div`

@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import styled from "styled-components";
+import MapleContainer, {
+  MapleContainerBody,
+} from "../../common/mapleContainer/MapleContainer";
 
 export const ItemSetEffect = ({ setinfo }) => {
   const [expandedArray, setExpandedArray] = useState([]);
@@ -41,82 +44,73 @@ export const ItemSetEffect = ({ setinfo }) => {
   };
 
   return (
-    <Container>
-      <Header>SET EFFECT</Header>
-      {/* setinfo.set_effect가 존재하고 배열인 경우에만 렌더링 */}
-      {setinfo.set_effect && Array.isArray(setinfo.set_effect) && (
-        <ul>
-          {setinfo.set_effect.map((effect, index) => (
-            <SetEffectName key={index} onClick={() => handleSetClick(index)}>
-              {/* set_effect_info가 비어있지 않은 경우에만 출력. */}
-              {effect.set_effect_info.length > 0 && (
-                <>
-                  {effect.set_name ? (
-                    <>
-                      <span>
-                        {expandedArray[index] ? (
-                          <span>▼&nbsp;</span>
-                        ) : (
-                          <span>▶&nbsp;</span>
+    <Container title="SET EFFECT">
+      <MapleContainerBody>
+        {/* setinfo.set_effect가 존재하고 배열인 경우에만 렌더링 */}
+        {setinfo.set_effect && Array.isArray(setinfo.set_effect) && (
+          <ul>
+            {setinfo.set_effect.map((effect, index) => (
+              <SetEffectName key={index} onClick={() => handleSetClick(index)}>
+                {/* set_effect_info가 비어있지 않은 경우에만 출력. */}
+                {effect.set_effect_info.length > 0 && (
+                  <>
+                    {effect.set_name ? (
+                      <>
+                        <span>
+                          {expandedArray[index] ? (
+                            <span>▼&nbsp;</span>
+                          ) : (
+                            <span>▶&nbsp;</span>
+                          )}
+                          {effect.set_name}
+                        </span>
+                      </>
+                    ) : (
+                      <></>
+                    )}
+                    {effect.set_option}
+                    {/* 확장된 상태일 때만 세트 효과 정보를 표시 */}
+                    {expandedArray[index] && (
+                      <div>
+                        {effect.set_effect_info.length > 0 && (
+                          <ul>
+                            {effect.set_effect_info.map((info, infoIndex) => (
+                              <li key={infoIndex}>
+                                <SetEffectWrap>
+                                  <SetEffectHeader>
+                                    {info.set_count}세트효과
+                                  </SetEffectHeader>
+                                  <SetEffectDetail>
+                                    {/* 옵션 문자열을 추출하고 줄바꿈하여 표시 */}
+                                    {extractAll(info.set_option)
+                                      .split(",")
+                                      .map((option, index) => (
+                                        <p key={index}>{option.trim()}</p>
+                                      ))}
+                                  </SetEffectDetail>
+                                </SetEffectWrap>
+                              </li>
+                            ))}
+                          </ul>
                         )}
-                        {effect.set_name}
-                      </span>
-                    </>
-                  ) : (
-                    <></>
-                  )}
-                  {effect.set_option}
-                  {/* 확장된 상태일 때만 세트 효과 정보를 표시 */}
-                  {expandedArray[index] && (
-                    <div>
-                      {effect.set_effect_info.length > 0 && (
-                        <ul>
-                          {effect.set_effect_info.map((info, infoIndex) => (
-                            <li key={infoIndex}>
-                              <SetEffectWrap>
-                                <SetEffectHeader>
-                                  {info.set_count}세트효과
-                                </SetEffectHeader>
-                                <SetEffectDetail>
-                                  {/* 옵션 문자열을 추출하고 줄바꿈하여 표시 */}
-                                  {extractAll(info.set_option)
-                                    .split(",")
-                                    .map((option, index) => (
-                                      <p key={index}>{option.trim()}</p>
-                                    ))}
-                                </SetEffectDetail>
-                              </SetEffectWrap>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  )}
-                </>
-              )}
-            </SetEffectName>
-          ))}
-        </ul>
-      )}
+                      </div>
+                    )}
+                  </>
+                )}
+              </SetEffectName>
+            ))}
+          </ul>
+        )}
+      </MapleContainerBody>
     </Container>
   );
 };
 
-const Container = styled.div`
+const Container = styled(MapleContainer)`
   width: 100%;
   max-width: 300px;
   height: fit-content;
-  padding: 10px;
   white-space: pre-wrap;
-  background: linear-gradient(
-    180deg,
-    rgba(57, 70, 81, 1) 0%,
-    rgba(46, 55, 62, 1) 9%,
-    rgba(44, 51, 58, 1) 100%
-  );
-  border: 1px solid #4f606b;
-  border-radius: 7px;
-  outline: 1px solid #242b33;
   color: white;
   max-height: 490px;
   overflow-y: scroll;
@@ -125,7 +119,7 @@ const Container = styled.div`
     list-style: none;
     padding: 0;
     cursor: pointer;
-    margin-top: 10px;
+    margin-top: 3px;
   }
   li {
     cursor: pointer;
@@ -137,14 +131,6 @@ const Container = styled.div`
     max-width: 400px;
     left: 0%;
   }
-`;
-
-const Header = styled.div`
-  font-size: 15px;
-  font-weight: 700;
-  color: rgb(220, 252, 2);
-  margin-bottom: 5px;
-  text-shadow: 1px 1px rgba(0, 0, 0, 0.25);
 `;
 
 const SetEffectName = styled.div`

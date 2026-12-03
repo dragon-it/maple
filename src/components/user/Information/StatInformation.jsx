@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import MapleContainer from "../../common/mapleContainer/MapleContainer";
 
 export const StatInformation = ({ statInfo, blur = false }) => {
   const formatNumber = (value) => {
@@ -215,7 +216,7 @@ export const StatInformation = ({ statInfo, blur = false }) => {
                         {getStatValue(index)}%
                       </StatValue>
                     </div>
-                  )
+                  ),
               )}
             </StatLeftWrap>
             <StatRightWrap>
@@ -227,7 +228,7 @@ export const StatInformation = ({ statInfo, blur = false }) => {
                         <StatHeader>{stat.stat_name}</StatHeader>
                         <StatValue $blurred={blur}>{stat.stat_value}</StatValue>
                       </div>
-                    )
+                    ),
                 )}
             </StatRightWrap>
           </EtcTextWrap>
@@ -237,24 +238,20 @@ export const StatInformation = ({ statInfo, blur = false }) => {
   );
 };
 
-const Container = styled.div`
+const Container = styled(MapleContainer)`
   position: relative;
   display: flex;
   justify-content: center;
   flex-direction: column;
   width: 100%;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-  border: 1px solid rgb(80, 92, 101);
-  outline: 1px solid rgb(42, 49, 58);
-  border-radius: 5px;
-  background-color: rgba(59, 66, 75, 0.9);
 `;
 
 const AllStatWrap = styled.div`
   display: flex;
   flex-direction: column;
   gap: 5px;
-  padding: 5px;
+  padding: 7px;
 `;
 
 const CombatpowerWrap = styled.div`

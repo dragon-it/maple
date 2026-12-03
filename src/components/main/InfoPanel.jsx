@@ -1,6 +1,9 @@
 import styled, { css } from "styled-components";
 import event_Header_Img from "../../assets/pages/main/infoPanel/Event_header_img.png";
 import Notice_Header_Img from "../../assets/pages/main/infoPanel/Notice_header_img2.png";
+import MapleContainer, {
+  MapleContainerBody,
+} from "../common/mapleContainer/MapleContainer";
 import { useNavigate } from "react-router-dom";
 import colors from "../common/color/colors";
 import { useNoticeEvent } from "../../context/NoticeEventContext";
@@ -77,17 +80,19 @@ export const InfoPanel = () => {
       {error ? (
         <></>
       ) : (
-        <NoticeWrap>
-          <Header>
-            <HeaderLeft>
-              <HeaderIconWrap>
-                <HeaderImg src={event_Header_Img} alt="이벤트" />
+        <InformationContainer
+          title={
+            <InformationHeading>
+              <HeaderIconWrap as="span">
+                <HeaderImg src={event_Header_Img} alt="" />
               </HeaderIconWrap>
-              <HeaderTitleGroup>
-                <TitleMain>진행중인 이벤트</TitleMain>
-                <TitleSub>Current Events</TitleSub>
+              <HeaderTitleGroup as="span">
+                <span>진행중인 이벤트</span>
+                <InformationSubtitle>Current Events</InformationSubtitle>
               </HeaderTitleGroup>
-            </HeaderLeft>
+            </InformationHeading>
+          }
+          actions={
             <HeaderLink
               href="https://maplestory.nexon.com/News/Event"
               target="_blank"
@@ -95,53 +100,60 @@ export const InfoPanel = () => {
             >
               전체보기 <span>&rsaquo;</span>
             </HeaderLink>
-          </Header>
-          <List>
-            {loading ? (
-              <ErrorText>
-                <p>로딩 중...</p>
-              </ErrorText>
-            ) : (
-              (normalizedEventData[0]?.event_notice || [])
-                .filter((event) => event.date_event_end)
-                .sort(
-                  (a, b) =>
-                    new Date(a.date_event_end) - new Date(b.date_event_end)
-                )
-                .map((event) => {
-                  const ddayText = calculateDday(event.date_event_end);
-                  return (
-                    <ListItem key={event.notice_id}>
-                      <DdayBadge $type={getDdayType(ddayText)}>
-                        {ddayText}
-                      </DdayBadge>
-                      <Link
-                        href={event.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={event.title}
-                      >
-                        {event.title}
-                      </Link>
-                    </ListItem>
-                  );
-                })
-            )}
-          </List>
-        </NoticeWrap>
+          }
+        >
+          <MapleContainerBody $divided>
+            <List>
+              {loading ? (
+                <ErrorText>
+                  <p>로딩 중...</p>
+                </ErrorText>
+              ) : (
+                (normalizedEventData[0]?.event_notice || [])
+                  .filter((event) => event.date_event_end)
+                  .sort(
+                    (a, b) =>
+                      new Date(a.date_event_end) - new Date(b.date_event_end),
+                  )
+                  .map((event) => {
+                    const ddayText = calculateDday(event.date_event_end);
+                    return (
+                      <ListItem key={event.notice_id}>
+                        <DdayBadge $type={getDdayType(ddayText)}>
+                          {ddayText}
+                        </DdayBadge>
+                        <Link
+                          href={event.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={event.title}
+                        >
+                          {event.title}
+                        </Link>
+                      </ListItem>
+                    );
+                  })
+              )}
+            </List>
+          </MapleContainerBody>
+        </InformationContainer>
       )}
 
-      <NoticeWrap>
-        <Header>
-          <HeaderLeft>
-            <HeaderIconWrap>
-              <HeaderImg src={Notice_Header_Img} alt="정보센터" />
+      <InformationContainer
+        title={
+          <InformationHeading>
+            <HeaderIconWrap as="span">
+              <HeaderImg src={Notice_Header_Img} alt="" />
             </HeaderIconWrap>
-            <HeaderTitleGroup>
-              <TitleMain>정보센터</TitleMain>
-              <TitleSub>Notices &amp; Patch Notes</TitleSub>
+            <HeaderTitleGroup as="span">
+              <span>정보센터</span>
+              <InformationSubtitle>
+                Notices &amp; Patch Notes
+              </InformationSubtitle>
             </HeaderTitleGroup>
-          </HeaderLeft>
+          </InformationHeading>
+        }
+        actions={
           <HeaderLink
             href="https://maplestory.nexon.com/News/Notice"
             target="_blank"
@@ -149,47 +161,50 @@ export const InfoPanel = () => {
           >
             전체보기 <span>&rsaquo;</span>
           </HeaderLink>
-        </Header>
-        <List>
-          {loading ? (
-            <ErrorText>
-              <p>로딩 중...</p>
-            </ErrorText>
-          ) : displayNotice.length > 0 ? (
-            displayNotice.map((notice) => (
-              <ListItem key={notice.notice_id}>
-                <DateText>{formatDate(notice.date)}</DateText>
-                <Link
-                  href={notice.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={notice.title}
+        }
+      >
+        <MapleContainerBody $divided>
+          <List>
+            {loading ? (
+              <ErrorText>
+                <p>로딩 중...</p>
+              </ErrorText>
+            ) : displayNotice.length > 0 ? (
+              displayNotice.map((notice) => (
+                <ListItem key={notice.notice_id}>
+                  <DateText>{formatDate(notice.date)}</DateText>
+                  <Link
+                    href={notice.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={notice.title}
+                  >
+                    {notice.title}
+                  </Link>
+                </ListItem>
+              ))
+            ) : error ? (
+              <ErrorText>
+                <p>현재 API 점검중입니다.</p>
+                <RecommendText
+                  onClick={() => navigate("/sliding-puzzle")}
+                  tabIndex={0}
+                  role="button"
+                  aria-label="슬라이딩 퍼즐로 이동"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ")
+                      navigate("/sliding-puzzle");
+                  }}
                 >
-                  {notice.title}
-                </Link>
-              </ListItem>
-            ))
-          ) : error ? (
-            <ErrorText>
-              <p>현재 API 점검중입니다.</p>
-              <RecommendText
-                onClick={() => navigate("/sliding-puzzle")}
-                tabIndex={0}
-                role="button"
-                aria-label="슬라이딩 퍼즐로 이동"
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ")
-                    navigate("/sliding-puzzle");
-                }}
-              >
-                <p>기다리는 동안</p>
-                <strong>&nbsp;슬라이딩 퍼즐&nbsp;</strong>
-                <p>어때요?</p>
-              </RecommendText>
-            </ErrorText>
-          ) : null}
-        </List>
-      </NoticeWrap>
+                  <p>기다리는 동안</p>
+                  <strong>&nbsp;슬라이딩 퍼즐&nbsp;</strong>
+                  <p>어때요?</p>
+                </RecommendText>
+              </ErrorText>
+            ) : null}
+          </List>
+        </MapleContainerBody>
+      </InformationContainer>
     </Container>
   );
 };
@@ -206,54 +221,29 @@ const Container = styled.section`
   box-sizing: border-box;
 `;
 
-const NoticeWrap = styled.div`
+// 이벤트와 정보센터의 크기만 지정하고 외곽 스타일은 공통 컴포넌트를 사용함
+const InformationContainer = styled(MapleContainer)`
   display: flex;
   flex-direction: column;
-  background: linear-gradient(
-    rgb(49 60 70 / 94%) 0%,
-    rgb(40 48 55 / 88%) 9%,
-    rgb(38 44 50 / 86%) 100%
-  );
-  border: 1px solid rgb(79, 96, 107);
-  outline: rgb(36, 43, 51) solid 1px;
-  border-radius: 16px;
   width: 564px;
   max-width: 100%;
-  padding: 8px;
-  color: white;
-  box-shadow: rgba(0, 0, 0, 0.18) 0px 10px 24px;
-  box-sizing: border-box;
-  transition: border-color 0.2s ease;
-  backdrop-filter: blur(1px);
-  -webkit-backdrop-filter: blur(1px);
-  
-  &:hover {
-    border-color: rgba(255, 255, 255, 0.2);
-  }
-
-  @media screen and (max-width: 500px) {
-    padding: 8px;
-  }
 `;
 
-const Header = styled.div`
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-bottom: 12px;
-
-  @media screen and (max-width: 500px) {
-    margin-bottom: 12px;
-  }
-`;
-
-const HeaderLeft = styled.div`
+const InformationHeading = styled.span`
   display: flex;
   align-items: center;
   gap: 8px;
+`;
 
+const InformationSubtitle = styled.span`
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+
+  @media screen and (max-width: 500px) {
+    font-size: 0.68rem;
+  }
 `;
 
 const HeaderIconWrap = styled.div`
@@ -261,12 +251,10 @@ const HeaderIconWrap = styled.div`
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-
 `;
 
 const HeaderImg = styled.img`
-  width: auto;
-
+  max-height: 54px;
   transform: scaleX(-1);
 
   @media screen and (max-width: 500px) {
@@ -277,29 +265,6 @@ const HeaderImg = styled.img`
 const HeaderTitleGroup = styled.div`
   display: flex;
   flex-direction: column;
-`;
-
-const TitleMain = styled.h2`
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: rgb(220, 252, 2);
-  text-shadow: rgba(0, 0, 0, 0.35) 0px 0px 8px;
-  margin: 0;
-  letter-spacing: -0.3px;
-
-  @media screen and (max-width: 500px) {
-    font-size: 0.95rem;
-  }
-`;
-
-const TitleSub = styled.p`
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.5);
-  margin: 2px 0 0 0;
-
-  @media screen and (max-width: 500px) {
-    font-size: 0.68rem;
-  }
 `;
 
 const HeaderLink = styled.a`
@@ -349,7 +314,9 @@ const ListItem = styled.li`
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.04);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 
   &:hover {
     background: rgba(255, 255, 255, 0.08);
@@ -402,7 +369,7 @@ const DdayBadge = styled.span`
   border-radius: 6px;
   flex-shrink: 0;
   box-sizing: border-box;
-  
+
   ${({ $type }) =>
     $type === "today" &&
     css`
