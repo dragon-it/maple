@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
+import MapleContainer, { MapleContainerBody } from "../../common/mapleContainer/MapleContainer";
 
 export const HyperStatInformation = ({
   HyperStatInfo,
@@ -33,8 +34,8 @@ export const HyperStatInformation = ({
     : currentPreset.filter((stat) => stat.stat_level !== 0);
 
   return (
-    <Container ref={containerRef} $showAllStat={showAllStat}>
-      <HyperHeader>HYPER STAT</HyperHeader>
+    <Container containerRef={containerRef} title="HYPER STAT" $showAllStat={showAllStat}>
+      <MapleContainerBody>
       <HyperBody>
         <StatWrap>
           {showAllStat ? (
@@ -101,22 +102,18 @@ export const HyperStatInformation = ({
       <ShowAllStatBtn onClick={toggleShowAllStat} $showAllStat={showAllStat}>
         {showAllStat ? <p>간략하게 보기</p> : <p>자세히보기</p>}
       </ShowAllStatBtn>
+      </MapleContainerBody>
     </Container>
   );
 };
 
-const Container = styled.div`
-  padding: 5px;
+const Container = styled(MapleContainer)`
   display: flex;
   height: auto;
   flex-direction: column;
   justify-content: space-between;
   width: 100%;
   font-size: 13px;
-  border: 1px solid rgb(80, 92, 101);
-  outline: 1px solid rgb(42, 49, 58);
-  border-radius: 5px;
-  background-color: rgba(59, 66, 75, 0.9);
 `;
 
 const ShowAllStatBtn = styled.div`
@@ -137,13 +134,6 @@ const ShowAllStatBtn = styled.div`
   &:hover {
     background-color: rgba(134, 148, 160, 0.5);
   }
-`;
-
-const HyperHeader = styled.h2`
-  font-size: 15px;
-  color: rgb(220, 252, 2);
-  margin-bottom: 5px;
-  text-shadow: 1px 1px rgba(0, 0, 0, 0.25);
 `;
 
 const HyperBody = styled.div`

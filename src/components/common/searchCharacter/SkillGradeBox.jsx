@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ContainerBox } from "./ContainerBox";
+import MapleContainer, { MapleContainerBody } from "../mapleContainer/MapleContainer";
 import styled from "styled-components";
 import { SkillDetail } from "../../user/skill/SkillDetail";
 
@@ -56,10 +56,10 @@ export const SkillGradeBox = ({
   };
 
   return (
-    <ContainerBox>
+    <MapleContainer title={header}>
+      <MapleContainerBody>
       {data && data.character_skill && data.character_skill.length > 0 ? (
         <>
-          <SkillHeader>{header}</SkillHeader>
           <SkillGrid role="list" onMouseLeave={handleMouseLeave}>
             {data.character_skill.map((item) => (
               <SkillItem
@@ -86,20 +86,13 @@ export const SkillGradeBox = ({
         </>
       ) : (
         <>
-          <SkillHeader>{header}</SkillHeader>
           <SkillNoDataText>데이터가 없습니다.</SkillNoDataText>
         </>
       )}
-    </ContainerBox>
+      </MapleContainerBody>
+    </MapleContainer>
   );
 };
-
-const SkillHeader = styled.h2`
-  font-size: 16px;
-  color: rgb(220, 252, 2);
-  margin-bottom: 3px;
-  text-shadow: 1px 1px rgba(0, 0, 0, 0.25);
-`;
 
 const SkillGrid = styled.ul`
   display: grid;

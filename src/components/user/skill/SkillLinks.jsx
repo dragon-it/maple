@@ -1,6 +1,6 @@
 import React from "react";
 import styled from "styled-components";
-import { ContainerBox } from "../../common/searchCharacter/ContainerBox";
+import MapleContainer, { MapleContainerBody } from "../../common/mapleContainer/MapleContainer";
 import { SkillDetail } from "./SkillDetail";
 
 export const SkillLinks = ({ Data, selectedItem, setSelectedItem }) => {
@@ -36,10 +36,10 @@ export const SkillLinks = ({ Data, selectedItem, setSelectedItem }) => {
   };
 
   return (
-    <ContainerBox>
+    <MapleContainer title="링크 스킬">
+      <MapleContainerBody>
       {Data.character_link_skill && Data.character_link_skill.length > 0 ? (
         <>
-          <SkillHeader>링크 스킬</SkillHeader>
           <SkillGrid onMouseLeave={handleMouseLeave}>
             {Data.character_link_skill.map((item, index) => (
               <SkillItem
@@ -62,20 +62,13 @@ export const SkillLinks = ({ Data, selectedItem, setSelectedItem }) => {
         </>
       ) : (
         <>
-          <SkillHeader>링크 스킬</SkillHeader>
           <SkillNoDataText>데이터가 없습니다.</SkillNoDataText>
         </>
       )}
-    </ContainerBox>
+      </MapleContainerBody>
+    </MapleContainer>
   );
 };
-
-const SkillHeader = styled.h2`
-  font-size: 15px;
-  color: rgb(220, 252, 2);
-  margin-bottom: 3px;
-  text-shadow: 1px 1px rgba(0, 0, 0, 0.25);
-`;
 
 const SkillGrid = styled.ul`
   display: grid;

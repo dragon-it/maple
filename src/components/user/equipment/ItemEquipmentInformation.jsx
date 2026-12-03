@@ -6,7 +6,7 @@ import petEquipUi from "../../../assets/pages/user/equipment/equipmentUi/petEqui
 import androidEquipUi from "../../../assets/pages/user/equipment/equipmentUi/androidEquipUi.png";
 import characterBg from "../../../assets/pages/user/equipment/equipmentUi/characterBg.png";
 import skillRingUi from "../../../assets/pages/user/equipment/equipmentUi/equip_skill_ring.png";
-import { ContainerCss } from "../../common/searchCharacter/ContainerBox";
+import MapleContainer, { MapleContainerBody } from "../../common/mapleContainer/MapleContainer";
 import { ItemDetail } from "./ItemDetail";
 import gradeColors from "./ItemGradeColors";
 import { ItemSetEffect } from "./ItemSetEffect";
@@ -313,8 +313,8 @@ export const ItemEquipmentInformation = ({ EquipData, BasicData }) => {
     <>
       <Container>
         <ItemInfoDetailWrap>
-          <InfoWrap $currentTab={currentTab}>
-            <Header>EQUIPMENT</Header>
+          <InfoWrap title="EQUIPMENT" $currentTab={currentTab}>
+            <MapleContainerBody>
             <TabMenu>
               <TabButton
                 $isSelected={currentTab === "장비"}
@@ -652,6 +652,7 @@ export const ItemEquipmentInformation = ({ EquipData, BasicData }) => {
                 </EquipWrap>
               )}
             </UiBackgrnd>
+            </MapleContainerBody>
           </InfoWrap>
 
           <DetailWrap>
@@ -721,14 +722,6 @@ const Container = styled.div`
   }
 `;
 
-const Header = styled.div`
-  font-size: 15px;
-  font-weight: 700;
-  color: rgb(220, 252, 2);
-  text-shadow: 1px 1px rgba(0, 0, 0, 0.25);
-  margin-bottom: 10px;
-`;
-
 const EquipWrap = styled.div`
   display: flex;
   flex-direction: column;
@@ -736,11 +729,10 @@ const EquipWrap = styled.div`
   align-items: center;
 `;
 
-const InfoWrap = styled.div`
-  padding: 10px;
+const InfoWrap = styled(MapleContainer)`
+  width: auto;
   display: flex;
   flex-direction: column;
-  ${ContainerCss};
 `;
 
 const ItemInfoDetailWrap = styled.div`
