@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import styled from "styled-components";
+import MapleContainer, { MapleContainerBody } from "../../common/mapleContainer/MapleContainer";
 const getGradeClass = (grade) => {
   switch (grade) {
     case "노멀":
@@ -65,9 +66,8 @@ export const AbilityInformation = ({ AbilityInfo, blur = false }) => {
 
   if (!currentPreset) {
     return (
-      <Container>
+      <Container title="ABILITY">
         <NoDataWrap>
-          <AbilityHeader>ABILITY</AbilityHeader>
           <AbilityNoData>데이터가 없습니다.</AbilityNoData>
         </NoDataWrap>
       </Container>
@@ -83,9 +83,8 @@ export const AbilityInformation = ({ AbilityInfo, blur = false }) => {
   const formattedRemainFame = AbilityInfo.remain_fame.toLocaleString();
 
   return (
-    <Container>
+    <Container title="ABILITY">
       <PresetWrap>
-        <AbilityHeader>ABILITY</AbilityHeader>
         <AbilityDetail>
           <AbilityGradeHeader>
             <div className={`ability-title ${gradeClass}`}>
@@ -138,36 +137,23 @@ export const AbilityInformation = ({ AbilityInfo, blur = false }) => {
   );
 };
 
-const Container = styled.div`
+const Container = styled(MapleContainer)`
   position: relative;
   width: 100%;
-  padding: 5px 0;
-  border: 1px solid rgb(80, 92, 101);
-  outline: 1px solid rgb(42, 49, 58);
-  border-radius: 5px;
-  background-color: rgba(59, 66, 75, 0.9);
   font-size: 12px;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
   color: rgb(247, 247, 247);
 `;
 
-const NoDataWrap = styled.div`
+const NoDataWrap = styled(MapleContainerBody)`
   line-height: 20px;
   flex-direction: column;
-  padding: 0 5px;
 `;
 
-const PresetWrap = styled.div`
+const PresetWrap = styled(MapleContainerBody)`
   line-height: 20px;
   display: flex;
   flex-direction: column;
-  padding: 0 5px;
-`;
-
-const AbilityHeader = styled.h2`
-  font-size: 15px;
-  color: rgb(220, 252, 2);
-  margin-bottom: 3px;
 `;
 
 const AbilityDetail = styled.div`

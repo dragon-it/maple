@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import styled from "styled-components";
+import MapleContainer, {
+  MapleContainerBody,
+} from "../../common/mapleContainer/MapleContainer";
 import {
   RadarChart,
   Radar,
@@ -62,8 +65,8 @@ export const PropensityInformation = ({ propensityData, blur = false }) => {
   };
 
   return (
-    <Container>
-      <PropensityHeader>PROPENSITY</PropensityHeader>
+    <Container title="PROPENSITY">
+      <Body>
       <PropensityTextWrap>
         <TextWrap>
           <PropensityItem
@@ -137,27 +140,22 @@ export const PropensityInformation = ({ propensityData, blur = false }) => {
           </SubjectItems>
         </ItemsWrap>
       </ChartWrap>
+      </Body>
     </Container>
   );
 };
 
-const Container = styled.div`
+const Container = styled(MapleContainer)`
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
   z-index: 99;
-  border: 1px solid rgb(80, 92, 101);
-  outline: 1px solid rgb(42, 49, 58);
-  width: 100%;
-  border-radius: 5px;
-  background-color: rgba(59, 66, 75, 0.9);
-  padding: 5px;
-  color: black;
+`;
 
-  @media screen and (max-width: 576px) {
-    width: 100%;
-  }
+const Body = styled(MapleContainerBody)`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: black;
 `;
 
 const PropensityItemWrapper = styled.p`
@@ -170,14 +168,6 @@ const PropensityItemWrapper = styled.p`
   @media screen and (max-width: 376px) {
     width: 95px;
   }
-`;
-
-const PropensityHeader = styled.h2`
-  width: 100%;
-  font-size: 15px;
-  color: rgb(220, 252, 2);
-  margin-bottom: 5px;
-  text-shadow: 1px 1px rgba(0, 0, 0, 0.25);
 `;
 
 const PropensityTextWrap = styled.div`

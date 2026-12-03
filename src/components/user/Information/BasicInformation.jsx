@@ -7,6 +7,9 @@ import favorite_false from "../../../assets/icons/favoriteIcon/favorite_Star_Fal
 import TanjiroImage from "../../../assets/npc/tanjiro.png";
 import WorldIcons from "../../common/worldIcon/WorldIcons";
 import colors from "../../common/color/colors";
+import MapleContainer, {
+  MapleContainerBody,
+} from "../../common/mapleContainer/MapleContainer";
 
 const hasValue = (value) =>
   value !== undefined && value !== null && value !== "";
@@ -137,12 +140,11 @@ export const BasicInformation = ({ BasicInfo, blur = false }) => {
   const worldIcon = worldReady ? WorldIcons[worldName] : null;
 
   return (
-    <Container>
-      <HeaderWrap>
-        <CharacterHeader>CHARACTER INFO</CharacterHeader>
-        <UpdateTime>갱신 시간: 실시간</UpdateTime>
-      </HeaderWrap>
-
+    <Container
+      title="CHARACTER INFO"
+      actions={<UpdateTime>갱신 시간: 실시간</UpdateTime>}
+    >
+      <MapleContainerBody>
       <CharacterBody
         id="CharacterBody"
         style={{ backgroundImage: `url(${backgroundImage})` }}
@@ -231,44 +233,23 @@ export const BasicInformation = ({ BasicInfo, blur = false }) => {
           </FavoriteIcon>
         )}
       </CharacterBody>
+      </MapleContainerBody>
     </Container>
   );
 };
 
-const Container = styled.div`
+const Container = styled(MapleContainer)`
   display: flex;
   flex-direction: column;
-  color: white;
-  padding: 7px;
-  width: 100%;
   font-size: 12px;
-  border: 1px solid rgb(80, 92, 101);
-  outline: 1px solid rgb(42, 49, 58);
-  border-radius: 5px;
-  background-color: rgba(59, 66, 75, 0.9);
 
   @media screen and (max-width: 576px) {
-    padding: 5px;
     font-size: 11px;
   }
 
   @media screen and (max-width: 200px) {
-    padding: 3px;
     font-size: 10px;
   }
-`;
-
-const HeaderWrap = styled.span`
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-`;
-
-const CharacterHeader = styled.h2`
-  font-size: 15px;
-  color: rgb(220, 252, 2);
-  margin-bottom: 3px;
-  text-shadow: 1px 1px rgba(0, 0, 0, 0.25);
 `;
 
 const UpdateTime = styled.div`

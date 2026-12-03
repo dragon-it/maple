@@ -276,6 +276,10 @@ export const ExpInput = () => {
       <Reset onClick={handleReset}>초기화</Reset>
       <ResultActions>
         <ResultText>결과</ResultText>
+        <ResultNotice>
+          <NoticeIcon aria-hidden="true">❗</NoticeIcon>
+          <span>수치상 오차범위가 생길 수 있습니다.</span>
+        </ResultNotice>
       </ResultActions>
 
       <Result>
@@ -459,7 +463,36 @@ const Icon = styled.img`
 `;
 
 const ResultActions = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   margin-bottom: 5px;
+`;
+
+const ResultNotice = styled.span`
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  margin-left: auto;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: right;
+`;
+
+const NoticeIcon = styled.span`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 15px;
+  height: 16px;
+  border: 1px solid black;
+  border-radius: 4px;
+  background: rgb(216, 216, 216);
+  font-size: 10px;
 `;
 
 const ResultText = styled.span`

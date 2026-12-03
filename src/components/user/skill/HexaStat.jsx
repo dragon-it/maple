@@ -1,7 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import hexaStatData from "./HexaStatData";
-import { ContainerBox } from "../../common/searchCharacter/ContainerBox";
+import MapleContainer, { MapleContainerBody } from "../../common/mapleContainer/MapleContainer";
 import hexa_stat_icon1 from "../../../assets/icons/skillIcons/hexa_stat_icon1.png";
 import hexa_stat_icon2 from "../../../assets/icons/skillIcons/hexa_stat_icon2.png";
 import hexa_stat_icon3 from "../../../assets/icons/skillIcons/hexa_stat_icon3.png";
@@ -115,10 +115,11 @@ export const HexaStat = ({ Data }) => {
 
   if (!hasData) {
     return (
-      <ContainerBox>
-        <Header>HEXA 스탯</Header>
+      <MapleContainer title="HEXA 스탯">
+        <MapleContainerBody>
         <SkillNoDataText>데이터가 없습니다.</SkillNoDataText>
-      </ContainerBox>
+        </MapleContainerBody>
+      </MapleContainer>
     );
   }
 
@@ -130,8 +131,8 @@ export const HexaStat = ({ Data }) => {
   ];
 
   return (
-    <ContainerBox>
-      <Header>HEXA 스탯</Header>
+    <MapleContainer title="HEXA 스탯">
+      <MapleContainerBody>
       <StatContainer>
         <StatSlot
           title="첫 번째 슬롯"
@@ -149,17 +150,10 @@ export const HexaStat = ({ Data }) => {
           icon={hexa_stat_icon3}
         />
       </StatContainer>
-    </ContainerBox>
+      </MapleContainerBody>
+    </MapleContainer>
   );
 };
-
-const Header = styled.div`
-  font-size: 16px;
-  font-weight: 700;
-  color: rgb(220, 252, 2);
-  margin-bottom: 5px;
-  text-shadow: 1px 1px rgba(0, 0, 0, 0.25);
-`;
 
 const StatWrap = styled.div``;
 
