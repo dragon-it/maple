@@ -6,6 +6,11 @@ import TimerIcon from "../../assets/pages/slidingPuzzle/icons/Clock.svg";
 import { SlidingPuzzleMusicPlayer } from "./SlidingPuzzleMusicPlayer";
 import colors from "../common/color/colors";
 import PuzzleImages from "./SlidingPuzzleImages";
+import MapleContainer, {
+  MapleContainerBody,
+  MaplePanel,
+  MapleToolbar,
+} from "../common/mapleContainer/MapleContainer";
 
 const generateBoard = (size) => {
   let numbers = Array.from({ length: size * size }, (_, i) => i);
@@ -138,91 +143,93 @@ export const SlidingPuzzleLogic = () => {
 
   return (
     <OuterWrap>
-      <PuzzleContainer>
-        <HeaderText>SLIDING PUZZLE</HeaderText>
-        <OptionWrap>
-          <label>
-            <span>퍼즐 크기</span>
-            <CustomSelect value={size} onChange={handleSizeChange}>
-              <option value={3}>3x3</option>
-              <option value={4}>4x4</option>
-              <option value={5}>5x5</option>
-            </CustomSelect>
-          </label>
-          <label>
-            <span>아트웍 선택</span>
-            <CustomSelect value={artwork} onChange={handleArtworkChange}>
-              {Object.entries(PuzzleImages).map(([id, { label }]) => (
-                <option key={id} value={id}>
-                  {label}
-                </option>
-              ))}
-            </CustomSelect>
-          </label>
-        </OptionWrap>
+      <PuzzleContainer title="SLIDING PUZZLE">
+        <PuzzleBody $divided>
+          <OptionWrap>
+            <label>
+              <span>퍼즐 크기</span>
+              <CustomSelect value={size} onChange={handleSizeChange}>
+                <option value={3}>3x3</option>
+                <option value={4}>4x4</option>
+                <option value={5}>5x5</option>
+              </CustomSelect>
+            </label>
+            <label>
+              <span>아트웍 선택</span>
+              <CustomSelect value={artwork} onChange={handleArtworkChange}>
+                {Object.entries(PuzzleImages).map(([id, { label }]) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </CustomSelect>
+            </label>
+          </OptionWrap>
 
-        <SlidingPuzzleMusicPlayer won={won ? "true" : "false"} />
-        <LevelWrap>
-          <Normal onClick={() => handleLevelChange("normal")} $level={level}>
-            NORMAL
-            {level === "normal" && <LevelIndicator>◀</LevelIndicator>}
-          </Normal>
-          <Hard onClick={() => handleLevelChange("hard")} $level={level}>
-            HARD
-            {level === "hard" && <LevelIndicator>◀</LevelIndicator>}
-          </Hard>
-        </LevelWrap>
-        <TimerResetWrap>
-          <Timer>
-            <img src={TimerIcon} alt="timer-icon" />
-            {elapsedTime}초
-          </Timer>
-          <ViewOriginalBtn onClick={() => setShowOriginal(!showOriginal)}>
-            {showOriginal ? "원본 숨기기" : "원본 보기"}
-          </ViewOriginalBtn>
-          <Reset onClick={handleRestart}>다시하기</Reset>
-        </TimerResetWrap>
+          <SlidingPuzzleMusicPlayer won={won ? "true" : "false"} />
+          <LevelWrap>
+            <Normal onClick={() => handleLevelChange("normal")} $level={level}>
+              NORMAL
+              {level === "normal" && <LevelIndicator>◀</LevelIndicator>}
+            </Normal>
+            <Hard onClick={() => handleLevelChange("hard")} $level={level}>
+              HARD
+              {level === "hard" && <LevelIndicator>◀</LevelIndicator>}
+            </Hard>
+          </LevelWrap>
+          <TimerResetWrap>
+            <Timer>
+              <img src={TimerIcon} alt="timer-icon" />
+              {elapsedTime}초
+            </Timer>
+            <ViewOriginalBtn onClick={() => setShowOriginal(!showOriginal)}>
+              {showOriginal ? "원본 숨기기" : "원본 보기"}
+            </ViewOriginalBtn>
+            <Reset onClick={handleRestart}>다시하기</Reset>
+          </TimerResetWrap>
 
-        <Board size={size} $won={won}>
-          <OriginalOverlayMobile $show={showOriginal} $bg={imageMap} />
-          {board.map((row, rowIndex) =>
-            row.map((tile, colIndex) => (
-              <Tile
-                key={`${rowIndex}-${colIndex}-${tile}`}
-                className={tile === 0 ? "empty" : ""} // won 상태에서는 empty 클래스 무시
-                onClick={() => handleClick(rowIndex, colIndex)}
-                style={{
-                  backgroundImage: tile !== 0 ? `url(${imageMap})` : "none",
-                  backgroundSize: `${size * 100}% ${size * 100}%`, // 3x3이면 300%, 4x4면 400%
-                  backgroundPosition:
-                    tile !== 0 || won
-                      ? `${-((tile - 1) % size) * 100}% ${-Math.floor((tile - 1) / size) * 100
-                      }%`
-                      : "none", // 타일 위치 계산 (won일 때 tile이 9로 바뀜)
-                }}
-                $won={won}
-                tile={tile}
-                size={size}
-                level={level}
-                imageMap={imageMap}
-              >
-                {tile !== 0 && !won && level !== "hard" && tile}{" "}
-                {/* won일 때는 번호 숨김 */}
-              </Tile>
-            )),
-          )}
-          {won && <WinImageWrap src={WinImage} alt="Win" />}
-        </Board>
+          <Board size={size} $won={won}>
+            <OriginalOverlayMobile $show={showOriginal} $bg={imageMap} />
+            {board.map((row, rowIndex) =>
+              row.map((tile, colIndex) => (
+                <Tile
+                  key={`${rowIndex}-${colIndex}-${tile}`}
+                  className={tile === 0 ? "empty" : ""} // won 상태에서는 empty 클래스 무시
+                  onClick={() => handleClick(rowIndex, colIndex)}
+                  style={{
+                    backgroundImage: tile !== 0 ? `url(${imageMap})` : "none",
+                    backgroundSize: `${size * 100}% ${size * 100}%`, // 3x3이면 300%, 4x4면 400%
+                    backgroundPosition:
+                      tile !== 0 || won
+                        ? `${-((tile - 1) % size) * 100}% ${
+                            -Math.floor((tile - 1) / size) * 100
+                          }%`
+                        : "none", // 타일 위치 계산 (won일 때 tile이 9로 바뀜)
+                  }}
+                  $won={won}
+                  tile={tile}
+                  size={size}
+                  level={level}
+                  imageMap={imageMap}
+                >
+                  {tile !== 0 && !won && level !== "hard" && tile}{" "}
+                  {/* won일 때는 번호 숨김 */}
+                </Tile>
+              )),
+            )}
+            {won && <WinImageWrap src={WinImage} alt="Win" />}
+          </Board>
 
-        <ArtworkBanner
-          href="https://maplestory.nexon.com/Media/ArtWork"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="공식 메이플스토리 아트웍 보러가기"
-        >
-          <span>더 많은 메이플스토리 공식 아트웍 보러가기</span>
-          <ExternalLink size={13} className="banner-link-icon" />
-        </ArtworkBanner>
+          <ArtworkBanner
+            href="https://maplestory.nexon.com/Media/ArtWork"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="공식 메이플스토리 아트웍 보러가기"
+          >
+            <span>더 많은 메이플스토리 공식 아트웍 보러가기</span>
+            <ExternalLink size={13} className="banner-link-icon" />
+          </ArtworkBanner>
+        </PuzzleBody>
       </PuzzleContainer>
       <OriginalSlideOut $show={showOriginal}>
         <SlideOutImg $bg={imageMap} />
@@ -231,22 +238,10 @@ export const SlidingPuzzleLogic = () => {
   );
 };
 
-const HeaderText = styled.h1`
-  color: ${colors.commonInfo.wrapHeaderText};
-  text-shadow: ${colors.commonInfo.textShadow};
-  text-align: left;
-  font-size: 16px;
-`;
-
-const OptionWrap = styled.div`
-  display: flex;
+const OptionWrap = styled(MapleToolbar)`
   justify-content: space-around;
   gap: 5px;
   color: ${colors.main.white3};
-  background-color: ${colors.deepBlue.deepBlue4};
-  border: 1px solid ${colors.deepBlue.deepBlue14};
-  border-radius: 5px;
-  padding: 5px;
   font-size: 16px;
   font-weight: bold;
 
@@ -254,10 +249,14 @@ const OptionWrap = styled.div`
     display: flex;
     flex-direction: column;
     gap: 3px;
+    min-width: 0;
+    flex: 1;
   }
 `;
 
 const CustomSelect = styled.select`
+  min-width: 0;
+  max-width: 100%;
   padding: 6px 10px;
   border-radius: 5px;
   background-color: ${colors.main.white2};
@@ -438,6 +437,8 @@ const TimerResetWrap = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   margin: 3px 0;
 `;
 
@@ -472,35 +473,35 @@ const OuterWrap = styled.div`
   position: relative;
   display: flex;
   justify-content: center;
+  width: 100%;
+  max-width: 582px;
+  min-width: 0;
 `;
 
-const PuzzleContainer = styled.div`
+const PuzzleContainer = styled(MapleContainer)`
+  display: flex;
+  flex-direction: column;
+`;
+
+const PuzzleBody = styled(MapleContainerBody)`
   display: flex;
   flex-direction: column;
   text-align: center;
-  background-color: ${colors.commonInfo.wrapBackground};
-  border: 1px solid ${colors.commonInfo.wrapBorder};
-  border-radius: 8px;
-  outline: 1px solid ${colors.commonInfo.wrapOutline};
-  padding: 7px;
-  transition: 0.2s;
   gap: 5px;
 `;
 
-const Board = styled.div`
+const Board = styled(MaplePanel)`
   position: relative;
   display: grid;
   grid-template-columns: ${({ size }) => `repeat(${size}, 1fr)`};
   grid-template-rows: ${({ size }) => `repeat(${size}, 1fr)`};
   gap: 3px;
-  background-color: ${colors.commonInfo.contentBackground};
   padding: 5px;
   border-radius: 5px;
   margin: 0px auto;
-  width: min(95vw, 95vh);
-  height: min(95vw, 95vh);
+  width: 100%;
+  aspect-ratio: 1;
   max-width: 550px;
-  max-height: 550px;
 
   ${({ $won }) => $won && `gap: 0px;`}
 `;
@@ -525,7 +526,7 @@ const OriginalOverlayMobile = styled.div`
   }
 `;
 
-const OriginalSlideOut = styled.div`
+const OriginalSlideOut = styled(MapleContainer)`
   display: none;
 
   @media (min-width: 1320px) {
@@ -534,10 +535,7 @@ const OriginalSlideOut = styled.div`
     left: 100%;
     bottom: 0px;
     padding: 7px;
-    background-color: rgb(44, 51, 58);
-    border: 1px solid rgb(67, 79, 86);
-    border-radius: 8px;
-    outline: 1px solid rgb(36, 43, 51);
+    width: auto;
     max-width: ${({ $show }) => ($show ? "450px" : "0px")};
     opacity: ${({ $show }) => ($show ? 1 : 0)};
     overflow: hidden;
