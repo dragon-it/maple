@@ -18,6 +18,7 @@ import { Checklist } from "./pages/Checklist";
 import Layout from "./Layout";
 import { UserPage } from "./pages/UserPage";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy";
+import { Feedback } from "./pages/Feedback";
 
 function App() {
   useEffect(() => {
@@ -156,6 +157,7 @@ function App() {
                   </Layout>
                 }
               />
+              <Route path="/feedback" element={<Layout><Feedback /></Layout>} />
               <Route
                 path="/privacy"
                 element={
