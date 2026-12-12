@@ -6,6 +6,7 @@ import styled from "styled-components";
 import { useLocation } from "react-router-dom";
 import { Footer } from "./components/common/footer/Footer";
 import { NoticeEventProvider } from "./context/NoticeEventContext";
+import { ScrollTopButton } from "./components/common/ScrollTopButton";
 
 function Layout({ children }) {
   const [eventData, setEventData] = useState(null);
@@ -53,6 +54,7 @@ function Layout({ children }) {
       </HeaderContentsWrap>
       {children}
       {location.pathname !== "/" && <Footer />}
+      <ScrollTopButton />
     </NoticeEventProvider>
   );
 }
