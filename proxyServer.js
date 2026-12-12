@@ -1,6 +1,7 @@
 const express = require("express");
 const { createOcidHandler } = require("./server/ocid");
 const { createPartyProfileHandler } = require("./server/partyProfile");
+const { createFeedbackHandler } = require("./server/feedback");
 const axios = require("axios");
 const dotenv = require("dotenv");
 const cors = require("cors");
@@ -13,6 +14,19 @@ const app = express();
 const BASE_URL = "https://open.api.nexon.com";
 const BUILD_DIR = process.env.BUILD_DIR || "build-blue";
 const PORT = process.env.PORT || 8080;
+
+// 문의 경로에서만 로컬 리버스 프록시를 신뢰해 사용자별 접수 횟수를 구분함
+const feedbackApp = express();
+feedbackApp.set("trust proxy", "loopback");
+feedbackApp.use(express.json({ limit: "32kb" }));
+feedbackApp.post("/", createFeedbackHandler(axios));
+feedbackApp.use((error, req, res, next) => {
+  if (error.type === "entity.too.large" || error.type === "entity.parse.failed") {
+    return res.status(error.status || 400).json({ error: "문의 내용의 크기나 형식을 확인해주세요." });
+  }
+  next(error);
+});
+app.use("/api/feedback", feedbackApp);
 
 app.use(express.json());
 app.use(cors());

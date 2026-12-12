@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import styled, { css } from "styled-components";
 import Information from "../components/user/Information";
 import { Equipment } from "../components/user/Equipment";
@@ -61,10 +61,6 @@ export const User = () => {
   const liberationLabel = liberationLabelMap[liberation] ?? "-";
 
   useEffect(() => {
-    setActiveTab(1);
-  }, [characterName]);
-
-  useEffect(() => {
     if (typeof window === "undefined") return;
     const update = () => {
       const compact = window.innerWidth <= 1024;
@@ -79,6 +75,12 @@ export const User = () => {
   }, []);
 
   const [isTabBarVisible, setIsTabBarVisible] = useState(true);
+
+  useLayoutEffect(() => {
+    // 탭 본문이 바뀐 뒤 화면을 그리기 전에 최상단으로 이동함
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    setIsTabBarVisible(true);
+  }, [activeTab, characterName]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -98,11 +100,12 @@ export const User = () => {
     if (typeof window === "undefined") return;
 
     let lastScrollY = window.scrollY;
-    let ticking = false;
+    let frame = 0;
 
     const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
+      if (!frame) {
+        frame = window.requestAnimationFrame(() => {
+          frame = 0;
           const currentScrollY = window.scrollY;
           const scrollDelta = currentScrollY - lastScrollY;
 
@@ -115,14 +118,15 @@ export const User = () => {
           }
 
           lastScrollY = currentScrollY;
-          ticking = false;
         });
-        ticking = true;
       }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   const handleTabClick = (tabNumber) => {
