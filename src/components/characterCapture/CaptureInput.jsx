@@ -1,13 +1,13 @@
 import { CHARACTER_NAME_MAX_LENGTH, normalizeCharacterName } from "../../utils/characterName";
 import React, { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 import characterCaptureFetch from "../../api/characterCaptureFetch";
 import serchIcon from "../../assets/icons/searchIcons/light_mode_icon_search.svg";
 import colors from "../common/color/colors";
 import { isRequestCanceled } from "../../api/requestCancellation";
 
-export const CaptureInput = () => {
+export const CaptureInput = ({ showTitle = true, variant }) => {
   const [searchValue, setSearchValue] = useState("");
   const [isMainCharacterSearch, setIsMainCharacterSearch] = useState(false);
   const navigate = useNavigate();
@@ -80,10 +80,12 @@ export const CaptureInput = () => {
   };
 
   return (
-    <Container onSubmit={handleSubmit}>
-      <CaptureHead onClick={() => navigate("/character-capture")}>
-        CHARACTER CAPTURE
-      </CaptureHead>
+    <Container onSubmit={handleSubmit} $maple={variant === "maple"}>
+      {showTitle && (
+        <CaptureHead onClick={() => navigate("/character-capture")}>
+          CHARACTER CAPTURE
+        </CaptureHead>
+      )}
       <InputWrap>
         <NameInput
           type="text"
@@ -100,25 +102,17 @@ export const CaptureInput = () => {
         <CheckBox
           id="check1"
           type="checkbox"
+          $maple={variant === "maple"}
           checked={isMainCharacterSearch}
           onChange={handleCheckboxChange}
         />
-        <CheckBoxLabel htmlFor="check1" />
+        {variant !== "maple" && <CheckBoxLabel htmlFor="check1" />}
         본캐 찾기
       </FindMainCheckBox>
       {error && <div role="alert">{error}</div>}
     </Container>
   );
 };
-
-const Container = styled.form`
-  width: fit-content;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-`;
 
 const CaptureHead = styled.div`
   width: 100%;
@@ -167,7 +161,14 @@ const NameInput = styled.input`
 `;
 
 const CheckBox = styled.input`
-  display: none;
+  display: ${({ $maple }) => $maple ? "inline-block" : "none"};
+  ${({ $maple }) => $maple && css`
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #5bc7d6;
+    cursor: pointer;
+  `}
 
   &:checked + label::after {
     content: "✔";
@@ -235,4 +236,68 @@ const StyledButton = styled.button`
   border: none;
   background: none;
   cursor: pointer;
+`;
+
+const Container = styled.form`
+  width: fit-content;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  ${({ $maple }) => $maple && css`
+    width: 100%;
+    max-width: 280px;
+    min-width: 0;
+
+    ${InputWrap} { width: 100%; min-width: 0; }
+
+    ${NameInput} {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      height: 38px;
+      padding: 0 38px 0 10px;
+      border: 1px solid #617580;
+      border-radius: 6px;
+      outline: none;
+      background: #26343e;
+      color: #f3f7fa;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+
+      &::placeholder { color: #a5b8c5; font-size: 12px; }
+      &:focus {
+        background: #2c3e49;
+        outline: 2px solid #79cbd4;
+        outline-offset: 1px;
+        box-shadow: none;
+      }
+    }
+
+    ${StyledButton} {
+      top: 0;
+      height: 100%;
+      border-radius: 0 6px 6px 0;
+      img { filter: brightness(0) invert(1); opacity: 0.85; }
+      &:hover { background: rgba(121, 203, 212, 0.12); }
+    }
+
+    ${FindMainCheckBox} {
+      box-sizing: border-box;
+      min-height: 34px;
+      gap: 7px;
+      padding: 5px 10px;
+      border: 1px solid #617580;
+      border-radius: 6px;
+      outline: none;
+      background: rgba(87, 113, 127, 0.2);
+      color: #dce8ef;
+      font-size: 13px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      &:hover { background: rgba(87, 113, 127, 0.4); }
+      &:focus-within { outline: 2px solid #79cbd4; outline-offset: 1px; }
+    }
+  `}
 `;
