@@ -391,6 +391,11 @@ const Container = styled.div`
   @media (max-width: 1899px) {
     margin-bottom: ${({ $hasHistory }) => ($hasHistory ? "338px" : "0")};
   }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    padding: 16px 10px;
+  }
 `;
 
 const Wrapper = styled.div`
@@ -477,6 +482,10 @@ const DrawBody = styled(MapleContainerBody)`
   flex-direction: column;
   gap: 20px;
   padding: 13px 24px 5px;
+
+  @media (max-width: 768px) {
+    padding: 13px 20px 5px;
+  }
 `;
 
 const HistoryBody = styled(MapleContainerBody)`
@@ -531,6 +540,23 @@ const CardsGrid = styled.div`
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
+
+  @media (max-width: 768px) {
+    --mobile-card-gap: 16px;
+    grid-template-columns: repeat(
+      ${({ $rollMode }) => ($rollMode === 5 ? 2 : 1)},
+      minmax(0, 1fr)
+    );
+    max-width: ${({ $rollMode }) => ($rollMode === 5 ? "560px" : "280px")};
+    gap: 20px var(--mobile-card-gap);
+
+    /* 마지막 다섯 번째 카드도 같은 크기로 가운데에 배치함 */
+    > :last-child:nth-child(odd):not(:first-child) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc((100% - var(--mobile-card-gap)) / 2);
+    }
+  }
 `;
 
 const CardItem = styled.div`
