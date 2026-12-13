@@ -3,7 +3,7 @@ import { useLatestQuery } from "../hooks/useLatestQuery";
 import styled from "styled-components";
 import { useTheme } from "../context/ThemeProvider";
 import { Helmet } from "react-helmet-async";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import loadingImg_light from "../assets/loading/loading_light.gif";
 import loadingImg_dark from "../assets/loading/loading_dark.gif";
 import npc from "../assets/npc/npc_oceanleli.png";
@@ -12,6 +12,7 @@ import { NpcChatBox } from "../components/common/npcChat/NpcChatBox";
 import { SearchGuildRendering } from "../components/searchGuild/SearchGuildRendering";
 import { SearchGuildInput } from "../components/searchGuild/SearchGuildInput";
 import SearchGuildFetch from "../api/searchGuildFetch";
+import MapleContainer, { MapleContainerBody } from "../components/common/mapleContainer/MapleContainer";
 
 export const SearchGuild = () => {
   const { theme } = useTheme();
@@ -36,36 +37,33 @@ export const SearchGuild = () => {
         </LoadingWrap>
       ) : error ? (
         <Container>
-          <HeaderWrap>
-            <SearchGuildInput />
-            <NpcWarp>
-              <NpcChatBox
-                text={error}
-                error={error}
-                errorMessage={error}
-              ></NpcChatBox>
-              <Npc src={error_npc} alt="바다렐이" />
-            </NpcWarp>
+          <HeaderWrap title={<TitleLink to="/guild-search">GUILD SEARCH</TitleLink>}>
+            <Body $divided>
+              <SearchGuildInput />
+              <NpcWarp>
+                <NpcChatBox text={error} />
+                <Npc src={error_npc} alt="바다렐이" />
+              </NpcWarp>
+            </Body>
           </HeaderWrap>
         </Container>
       ) : (
         <>
-          <Container $hasResult={!!result}>
-            <HeaderWrap $isGuildDetail={!!worldName}>
-              <SearchGuildInput />
+          <Container $hasResult={!!result} $landing={!guildName}>
+            <HeaderWrap $hasResult={!!result} $isGuildDetail={!!worldName} $landing={!guildName}
+              title={<TitleLink to="/guild-search">GUILD SEARCH</TitleLink>}>
+              <Body $divided $landing={!guildName}>
+                <SearchGuildInput />
 
-              {!result && (
-                <NpcWarp>
-                  <NpcChatBox
-                    text={"모든 월드의 길드를 검색 해줄게."}
-                  ></NpcChatBox>
-                  <Npc src={npc} alt="바다렐이" />
-                </NpcWarp>
-              )}
+                {!result && (
+                  <NpcWarp>
+                    <NpcChatBox text="모든 월드의 길드를 검색 해줄게." />
+                    <Npc src={npc} alt="바다렐이" />
+                  </NpcWarp>
+                )}
 
-              {!loading && result && (
-                <SearchGuildRendering result={result}></SearchGuildRendering>
-              )}
+                {result && <SearchGuildRendering result={result} />}
+              </Body>
             </HeaderWrap>
           </Container>
         </>
@@ -92,39 +90,25 @@ const Container = styled.div`
   @media screen and (max-width: 768px) {
     padding: ${({ $hasResult }) => ($hasResult ? "60px 5px 0" : "0 5px")};
   }
+  ${({ $landing }) => $landing && "padding: 0 10px;"}
 `;
 
-const HeaderWrap = styled.div`
+const HeaderWrap = styled(MapleContainer)`
+  width: ${({ $hasResult, $isGuildDetail, $landing }) =>
+    $landing ? "min(360px, calc(100vw - 40px))" : $isGuildDetail ? "min(980px, 100%)" : $hasResult ? "min(920px, 90%)" : "min(400px, 90%)"};
+  ${({ $landing }) => $landing && "min-height: 340px;"}
+`;
+
+const Body = styled(MapleContainerBody)`
   display: flex;
   flex-direction: column;
-  position: relative;
-  border-radius: 5px;
   gap: 10px;
-  box-sizing: border-box;
+  ${({ $landing }) => $landing && "gap: 30px; padding-bottom: 20px;"}
+`;
 
-  /* 길드 상세 정보일 때는 캐릭터 검색 > 길드 탭과 동일한 컨테이너 크기/스타일 제공 */
-  width: ${({ $isGuildDetail }) => ($isGuildDetail ? "980px" : "fit-content")};
-  background-color: rgba(34, 34, 34, 0.9);
-  border: ${({ $isGuildDetail }) => ($isGuildDetail ? "1px solid rgba(158, 206, 230, 0.32)" : "1px solid rgb(255, 255, 255)")};
-  outline: ${({ $isGuildDetail }) => ($isGuildDetail ? "1px solid rgba(54, 96, 124, 0.5)" : "1px solid rgb(141, 141, 141)")};
-  padding: ${({ $isGuildDetail }) => ($isGuildDetail ? "7px" : "10px")};
-  box-shadow: ${({ $isGuildDetail }) => ($isGuildDetail ? "10px 5px 5px rgba(0, 0, 0, 0.5)" : "0 0px 4px 4px rgba(167, 167, 167, 0.5)")};
-
-  @media screen and (max-width: 1024px) {
-    min-width: ${({ $isGuildDetail }) => ($isGuildDetail ? "75%" : "0")};
-    width: ${({ $isGuildDetail }) => ($isGuildDetail ? "fit-content" : "70%")};
-  }
-
-  @media screen and (max-width: 576px) {
-    width: ${({ $isGuildDetail }) => ($isGuildDetail ? "fit-content" : "80%")};
-    ${({ $isGuildDetail }) =>
-      $isGuildDetail &&
-      `
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    `}
-  }
+const TitleLink = styled(Link)`
+  color: inherit;
+  text-decoration: none;
 `;
 
 const NpcWarp = styled.div`
