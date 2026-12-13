@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { Search } from "../components/main/Search";
 import styled from "styled-components";
 import { Favorite } from "../components/user/favorite/Favorite";
@@ -8,29 +8,18 @@ import { InfoPanel } from "../components/main/InfoPanel";
 import { Footer } from "../components/common/footer/Footer";
 import { useNoticeEvent } from "../context/NoticeEventContext";
 import logoMain from "../assets/logos/Logo.svg";
-import { ChevronUp } from "lucide-react";
 
 export const Main = () => {
   const { eventData, noticeData, loading, error } = useNoticeEvent();
-  const containerRef = useRef(null);
-  const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     // 메인 로고 사전 로딩 (Preload)
     const img = new Image();
     img.src = logoMain;
-
-    const onScroll = () => setShowScrollTop(window.scrollY > 200);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
-    <Container ref={containerRef}>
+    <Container>
       <Helmet>
         <title>{`메짱`}</title>
         <meta
@@ -62,14 +51,6 @@ export const Main = () => {
       </FunctionalWrap>
 
       <SundayMaple eventData={eventData} loading={loading} error={error} />
-
-      <ScrollTopButton
-        onClick={scrollToTop}
-        $visible={showScrollTop}
-        aria-label="맨 위로 이동"
-      >
-        <ChevronUp size={22} />
-      </ScrollTopButton>
 
       <Footer />
     </Container>
@@ -159,46 +140,5 @@ const DescriptionText = styled.p`
 
   @media screen and (max-width: 768px) {
     font-size: 0.875rem;
-  }
-`;
-
-const ScrollTopButton = styled.button`
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 9999;
-  display: flex;
-  width: 48px;
-  height: 48px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  color: var(--foreground, #ffffff);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  opacity: ${({ $visible }) => ($visible ? 1 : 0)};
-  transform: ${({ $visible }) => ($visible ? "translateY(0)" : "translateY(20px)")};
-  pointer-events: ${({ $visible }) => ($visible ? "auto" : "none")};
-
-  &:hover {
-    transform: ${({ $visible }) => ($visible ? "translateY(0) scale(1.08)" : "translateY(20px)")};
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.25);
-  }
-
-  &:active {
-    transform: scale(0.95);
-  }
-
-  @media screen and (max-width: 768px) {
-    bottom: 20px;
-    right: 20px;
-    width: 42px;
-    height: 42px;
   }
 `;

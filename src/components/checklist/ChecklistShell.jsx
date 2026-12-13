@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import styled from "styled-components";
-import { ContainerCss } from "../common/searchCharacter/ContainerBox";
+import MapleContainer, { MapleContainerBody } from "../common/mapleContainer/MapleContainer";
 import { BossIncomeTab } from "./BossIncomeTab";
 import { ExpirationCheckTab } from "./ExpirationCheckTab";
 
@@ -13,61 +13,42 @@ export const ChecklistShell = () => {
   const [activeTab, setActiveTab] = useState("boss-income");
 
   return (
-    <Wrap>
-      <TitleRow>
-        <Title>{"CHECKLIST"}</Title>
-      </TitleRow>
+    <Wrap title="CHECKLIST">
+      <MapleContainerBody $divided>
+        <TabBar>
+          {tabs.map((tab) => (
+            <TabButton
+              key={tab.id}
+              type="button"
+              $active={activeTab === tab.id}
+              onClick={() => setActiveTab(tab.id)}
+            >
+              {tab.label}
+            </TabButton>
+          ))}
+        </TabBar>
 
-      <TabBar>
-        {tabs.map((tab) => (
-          <TabButton
-            key={tab.id}
-            type="button"
-            $active={activeTab === tab.id}
-            onClick={() => setActiveTab(tab.id)}
-          >
-            {tab.label}
-          </TabButton>
-        ))}
-      </TabBar>
-
-      <Body>
-        {activeTab === "boss-income" ? (
-          <BossIncomeTab />
-        ) : (
-          <ExpirationCheckTab />
-        )}
-      </Body>
+        <Content>
+          {activeTab === "boss-income" ? (
+            <BossIncomeTab />
+          ) : (
+            <ExpirationCheckTab />
+          )}
+        </Content>
+      </MapleContainerBody>
     </Wrap>
   );
 };
 
-const Wrap = styled.div`
+const Wrap = styled(MapleContainer)`
   width: min(1100px, 100%);
-  ${ContainerCss};
-  height: 100%;
-  padding: 8px;
-  color: white;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
-`;
-
-const TitleRow = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-`;
-
-const Title = styled.h1`
-  margin: 0;
-  font-size: clamp(26px, 3vw);
-  color: rgb(220, 252, 2);
-  text-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+  align-self: flex-start;
 `;
 
 const TabBar = styled.div`
   display: flex;
   gap: 10px;
-  margin: 18px 0 5px;
+  margin: 0 0 5px;
   flex-wrap: nowrap;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -103,7 +84,7 @@ const TabButton = styled.button`
   font-weight: 600;
 `;
 
-const Body = styled.div`
+const Content = styled.div`
   display: flex;
   flex-direction: column;
   gap: 18px;

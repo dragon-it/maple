@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useId, useRef } from "react";
 import styled from "styled-components";
 import HenesysBGM from "../../assets/pages/slidingPuzzle/backgroundMusic/Henesys.mp3";
 import LithHarborBGM from "../../assets/pages/slidingPuzzle/backgroundMusic/LithHarbor.mp3";
@@ -7,14 +7,18 @@ import NewTitleBGM from "../../assets/pages/slidingPuzzle/backgroundMusic/NewTit
 import ChewChewBgm from "../../assets/pages/slidingPuzzle/backgroundMusic/ChewChew MainTheme.mp3";
 import RemembranceBgm from "../../assets/pages/slidingPuzzle/backgroundMusic/Remembrance.mp3";
 import HolyLandBgm from "../../assets/pages/slidingPuzzle/backgroundMusic/TheHolyLand.mp3";
+import WhereStarsRestBgm from "../../assets/pages/slidingPuzzle/backgroundMusic/WhereStarsRest.mp3";
+import RuinationOfFourSeasonsBgm from "../../assets/pages/slidingPuzzle/backgroundMusic/RuinationOfFourSeasons.mp3";
 import VolumeIcon from "../../assets/pages/slidingPuzzle/icons/Speaker.svg";
 import MuteIcon from "../../assets/pages/slidingPuzzle/icons/Mute.svg";
 import StartIcon from "../../assets/pages/slidingPuzzle/icons/Start.svg";
 import StopIcon from "../../assets/pages/slidingPuzzle/icons/Stop.svg";
 import WinSound from "../../assets/pages/slidingPuzzle/backgroundMusic/Win.mp3";
+import { MapleToolbar } from "../common/mapleContainer/MapleContainer";
 import colors from "../common/color/colors";
 
 export const SlidingPuzzleMusicPlayer = ({ won }) => {
+  const bgmSelectId = useId();
   const [bgm, setBgm] = useState(OldTitleBGM);
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(0.5);
@@ -85,10 +89,10 @@ export const SlidingPuzzleMusicPlayer = ({ won }) => {
   return (
     <Container>
       <ControlContainer>
-        <label>
-          <span>배경 음악</span>
+        <MusicSelection>
+          <label htmlFor={bgmSelectId}>배경 음악</label>
           <ControlContainer>
-            <CustomSelect value={bgm} onChange={handleBgmChange}>
+            <CustomSelect id={bgmSelectId} value={bgm} onChange={handleBgmChange}>
               <option value={OldTitleBGM}>(구)로그인</option>
               <option value={NewTitleBGM}>로그인</option>
               <option value={HenesysBGM}>헤네시스</option>
@@ -96,14 +100,18 @@ export const SlidingPuzzleMusicPlayer = ({ won }) => {
               <option value={RemembranceBgm}>추억의 길</option>
               <option value={ChewChewBgm}>츄츄 아일랜드</option>
               <option value={HolyLandBgm}>세르니움</option>
+              <option value={WhereStarsRestBgm}>빛이 마지막으로 닿는 곳</option>
+              <option value={RuinationOfFourSeasonsBgm}>죽음을 두른 사계</option>
             </CustomSelect>
             <PlayBtn
+              type="button"
               onClick={togglePlayPause}
-              src={isPlaying ? StopIcon : StartIcon}
-              alt="play/pause"
-            />
+              aria-label={isPlaying ? "배경 음악 정지" : "배경 음악 재생"}
+            >
+              <img src={isPlaying ? StopIcon : StartIcon} alt="" />
+            </PlayBtn>
           </ControlContainer>
-        </label>
+        </MusicSelection>
       </ControlContainer>
 
       <CustomAudioPlayer>
@@ -131,26 +139,34 @@ export const SlidingPuzzleMusicPlayer = ({ won }) => {
   );
 };
 
-const Container = styled.div`
+const Container = styled(MapleToolbar)`
   width: 100%;
-  display: block;
-  background-color: ${colors.deepBlue.deepBlue4};
-  border: 1px solid ${colors.deepBlue.deepBlue14};
-  border-radius: 5px;
-  padding: 5px;
-  font-size: 16px;
-  font-weight: bold;
+  flex-direction: column;
+  align-items: stretch;
+  font-size: 14px;
+  font-weight: 600;
 `;
 
 const ControlContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  color: ${colors.main.white3};
+  min-width: 0;
+  gap: 6px;
+  color: #dce8ef;
   label {
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    gap: 4px;
   }
+`;
+
+const MusicSelection = styled.div`
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
 `;
 
 const CustomAudioPlayer = styled.div`
@@ -162,7 +178,7 @@ const CustomAudioPlayer = styled.div`
   }
 
   button {
-    background-color: ${colors.main.white2};
+    background-color: #26343e;
     border: none;
     padding: 10px 10px;
 
@@ -176,16 +192,28 @@ const CustomAudioPlayer = styled.div`
   }
 
   input[type="range"] {
+    min-width: 0;
+    accent-color: #5bc7d6;
     width: 100%;
     margin-top: 5px;
     cursor: pointer;
   }
 `;
 
-const PlayBtn = styled.img`
+const PlayBtn = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   width: 40px;
   height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
+
+  img { width: 40px; height: 40px; }
+  &:focus-visible { outline: 2px solid #79cbd4; outline-offset: 2px; }
 
   &:hover {
     filter: brightness(0.8);

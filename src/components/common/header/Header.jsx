@@ -17,6 +17,7 @@ import {
   TrendingUp,
   CheckSquare,
   CalendarHeart,
+  MessageSquare,
   Sparkles,
   Puzzle,
   Sun,
@@ -54,6 +55,7 @@ export const Header = () => {
     expSimulator: "/exp-simulator",
     checklist: "/checklist",
     slidingPuzzle: "/sliding-puzzle",
+    feedback: "/feedback",
   };
 
   useEffect(() => {
@@ -195,6 +197,9 @@ export const Header = () => {
           <Item>
             <ItemLink to={routes.checklist}>체크리스트</ItemLink>
           </Item>
+          <Item>
+            <ItemLink to={routes.feedback}>건의·제보</ItemLink>
+          </Item>
 
           <Item>
             <ItemExternal
@@ -302,6 +307,10 @@ export const Header = () => {
               <DrawerNavLink to={routes.checklist} onClick={closeMobileMenu}>
                 <CheckSquare size={18} className="drawer-icon" />
                 <span>체크리스트</span>
+              </DrawerNavLink>
+              <DrawerNavLink to={routes.feedback} onClick={closeMobileMenu}>
+                <MessageSquare size={18} className="drawer-icon" />
+                <span>건의·제보</span>
               </DrawerNavLink>
               <DrawerExternalLink
                 href={sundayMapleUrl}

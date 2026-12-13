@@ -7,19 +7,27 @@ import { getSafePresetNo } from "./union/unionRaiderUtils";
 export const Union = ({ result }) => {
   const [activeTab, setActiveTab] = useState("artifact");
 
-  const unionRaiderData = result?.getCombinedData?.getUnionRaider;
+  const data = result?.getCombinedData;
+  const unionRaiderData = data?.getUnionRaider;
   const initialPresetNo = unionRaiderData ? getSafePresetNo(unionRaiderData.use_preset_no) : 1;
   const [selectedPresetNo, setSelectedPresetNo] = useState(initialPresetNo);
+
+  // 캐릭터 이동 중 조회 결과가 비워진 프레임에서는 이전 유니온을 렌더링하지 않음
+  if (!data) return null;
+
+  if (!data.getUnion || !data.getUnionArtiFact) {
+    return <Container role="status">유니온 정보를 불러오지 못했습니다.</Container>;
+  }
 
   return (
     <Container>
       <InfoWrap>
         <UnionArtifact
           Data={{
-            unionArtiFact: result.getCombinedData.getUnionArtiFact,
-            unionRaider: result.getCombinedData.getUnionRaider,
-            unionChampion: result.getCombinedData.getUnionChampion,
-            unionChampionDetail: result.getCombinedData.getChampionDetails,
+            unionArtiFact: data.getUnionArtiFact,
+            unionRaider: data.getUnionRaider,
+            unionChampion: data.getUnionChampion,
+            unionChampionDetail: data.getChampionDetails,
           }}
           $activeTab={activeTab}
           setActiveTab={setActiveTab}
@@ -28,10 +36,10 @@ export const Union = ({ result }) => {
         />
         <UnionInfo
           Data={{
-            unionArtiFact: result.getCombinedData.getUnionArtiFact,
-            union: result.getCombinedData.getUnion,
-            unionRaider: result.getCombinedData.getUnionRaider,
-            unionChampion: result.getCombinedData.getUnionChampion,
+            unionArtiFact: data.getUnionArtiFact,
+            union: data.getUnion,
+            unionRaider: data.getUnionRaider,
+            unionChampion: data.getUnionChampion,
           }}
           $activeTab={activeTab}
           selectedPresetNo={selectedPresetNo}

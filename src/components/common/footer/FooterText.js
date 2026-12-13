@@ -37,6 +37,8 @@ export const FooterText = () => {
               <span>E-mail : sideoff0217@naver.com</span>
               <Divider>|</Divider>
               <PrivacyLink to="/privacy">개인정보 처리방침</PrivacyLink>
+              <Divider>|</Divider>
+              <PrivacyLink to="/feedback">건의·제보 문의</PrivacyLink>
             </InfoRow>
 
             <CopyrightRow>
