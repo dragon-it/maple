@@ -188,7 +188,7 @@ export const SlidingPuzzleLogic = () => {
             <Reset onClick={handleRestart}>다시하기</Reset>
           </TimerResetWrap>
 
-          <Board size={size} $won={won}>
+          <Board size={size} $won={won} $tone="dark">
             <OriginalOverlayMobile $show={showOriginal} $bg={imageMap} />
             {board.map((row, rowIndex) =>
               row.map((tile, colIndex) => (
@@ -242,8 +242,8 @@ const OptionWrap = styled(MapleToolbar)`
   justify-content: space-around;
   gap: 5px;
   color: ${colors.main.white3};
-  font-size: 16px;
-  font-weight: bold;
+  font-size: 14px;
+  font-weight: 600;
 
   label {
     display: flex;
@@ -491,6 +491,7 @@ const PuzzleBody = styled(MapleContainerBody)`
 `;
 
 const Board = styled(MaplePanel)`
+  border-color: #57717f;
   position: relative;
   display: grid;
   grid-template-columns: ${({ size }) => `repeat(${size}, 1fr)`};
